@@ -8,3 +8,11 @@ Each day lives in `dayN/` with a `solution.zig` and an `input.txt` (embedded at 
 zig run day1/solution.zig    # solve
 zig test day1/solution.zig   # check against the puzzle examples
 ```
+
+## Solutions
+
+| Day | Puzzle | Part 1 | Part 2 |
+|----:|--------|--------|--------|
+| [1](day1/solution.zig) | Dusty Shed | **Frequency count + sort**: tally IDs in a hash map, sort by count, multiply the top 3. O(n log n) | Same ranking, multiply the bottom 3. |
+| [2](day2/solution.zig) | Fulminating Farmland | **Modular arithmetic simulation**: distance to the next waypoint of a color is `((target − pos − 1) mod 6) + 1`, summed over the program. O(n) | **Greedy**: count letters per color, then at each step take the remaining color furthest ahead (6, 5, … 1 steps). O(6n) |
+| [3](day3/solution.zig) | Foggy Forest | **Pairwise row scan**: each pair of trees in a row fixes side `d`; check the two cells `d` rows below. O(rows · w²) | **Edge-vector enumeration**: every tree pair `p→q` with vector `(dr, dc)`, `dc > 0, dr ≥ 0`, is the canonical edge of at most one square; rotate 90° to find the other two corners. Counts each rotated square exactly once. O(trees²) |
